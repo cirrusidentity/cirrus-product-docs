@@ -6,14 +6,14 @@
     "version": "1.1.0"
   },
   "paths": {
-    "/permissions": {
+    "/identities/v1/permissions": {
       "get": {
         "tags": [
           "Miscellaneous"
         ],
         "summary": "Fetch  Permissions",
-        "description": "Return permissions for the current credential.\n\nProperties in the permissions object:\n\n- `username`: API credential username currently being used.\n- `orgDomain`: the organizational domain for which the credential was\n  provisioned.\n- `environments`: either `test` or `prod`.\n  - `environments.<environment>.permissions`: an array of permissions in the\n    specified identity environment.\n    - `admin-all`: All available identity record permissions,\n      including permissions introduced in the future.\n    - `read`: Read access to identity records.\n    - `write`: Write access to identity records.\n  - `environments.<environment>.customerUidKeys`: an array of customer-defined\n    UID keys which the API credential may use when creating identities. Please\n    contact Cirrus Identity Support for additional information.\n  - `environments.<environment>.attributeAuthorities`: an array of attribute\n    authority identifiers which the API credential may use when creating\n    identities or creating/modifying attribute collections. Please contact\n    Cirrus Identity Support for additional information.\n- `obid`: an array of permissions for OBID accounts. These permissions apply in\n  both the `test` and `prod` environments.\n  - `read`: Read access to OBID account attribute collections.\n  - `write`: May auto-create an OBID account at identity creation\n    time, or create an OBID account for a pre-existing identity.\n",
-        "operationId": "fetch_permissions_permissions_get",
+        "description": "Return permissions for the current credential.\n\nProperties in the permissions object:\n\n- `username`: API credential username currently being used.\n- `orgDomain`: the organizational domain for which the credential was\n  provisioned.\n- `environments`: either `test` or `prod`.\n  - `environments.<environment>.permissions`: an array of permissions in the\n    specified identity environment.\n    - `admin-all`: All available identity record permissions,\n      including permissions introduced in the future.\n    - `read`: Read access to identity records.\n    - `write`: Write access to identity records.\n  - `environments.<environment>.customerUidKeys`: an array of customer-defined\n    UID keys which the API credential may use when creating identities. Please\n    contact Cirrus Identity Support for additional information.\n  - `environments.<environment>.attributeAuthorities`: an array of attribute\n    authority identifiers which the API credential may use when creating\n    identities or creating/modifying attribute collections. Please contact\n    Cirrus Identity Support for additional information.\n- `obid`: OBID account permissions for each environment, keyed by `test` or\n  `prod`.\n  - `obid.<environment>.permissions`: an array of permissions for OBID accounts\n    linked to identities in the specified environment.\n    - `read`: Read access to OBID account attribute collections.\n    - `write`: May auto-create an OBID account at identity creation\n      time, or create an OBID account for a pre-existing identity.\n",
+        "operationId": "fetch_permissions_identities_v1_permissions_get",
         "responses": {
           "200": {
             "description": "Success",
@@ -55,10 +55,20 @@
                       ]
                     }
                   },
-                  "obid": [
-                    "read",
-                    "write"
-                  ]
+                  "obid": {
+                    "prod": {
+                      "permissions": [
+                        "read",
+                        "write"
+                      ]
+                    },
+                    "test": {
+                      "permissions": [
+                        "read",
+                        "write"
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -91,14 +101,14 @@
         ]
       }
     },
-    "/list/{environment}": {
+    "/identities/v1/list/{environment}": {
       "get": {
         "tags": [
           "Identities"
         ],
         "summary": "List  Identities",
         "description": "List all identity records for a specific environment (`test` or `prod`).\n",
-        "operationId": "list_identities_list__environment__get",
+        "operationId": "list_identities_identities_v1_list__environment__get",
         "security": [
           {
             "HTTPBasic": []
@@ -238,14 +248,14 @@
         }
       }
     },
-    "/list/byAttributeCollection/{environment}": {
+    "/identities/v1/list/byAttributeCollection/{environment}": {
       "get": {
         "tags": [
           "Identities"
         ],
         "summary": "List  Identities  By  Attr  Collection",
         "description": "List all identity records associated with a specific\n`attributeCollectionAuthority` (e.g., records containing an alumni attribute\ncollection), or a combination of `attributeCollectionAuthority` and `uid` (e.g.,\nfind the alumni record with alumni uid of '1234567').\n",
-        "operationId": "list_identities_by_attr_collection_list_byAttributeCollection__environment__get",
+        "operationId": "list_identities_by_attr_collection_identities_v1_list_byAttributeCollection__environment__get",
         "security": [
           {
             "HTTPBasic": []
@@ -370,14 +380,14 @@
         }
       }
     },
-    "/search/{environment}/{searchTerm}": {
+    "/identities/v1/search/{environment}/{searchTerm}": {
       "get": {
         "tags": [
           "Identities"
         ],
         "summary": "Search  Identities",
         "description": "List `cirrusUid` values for identity records matching search term. Search\nincludes attribute collections.\n",
-        "operationId": "search_identities_search__environment___searchTerm__get",
+        "operationId": "search_identities_identities_v1_search__environment___searchTerm__get",
         "security": [
           {
             "HTTPBasic": []
@@ -416,7 +426,7 @@
                   "items": {
                     "type": "string"
                   },
-                  "title": "Response Search Identities Search  Environment   Searchterm  Get"
+                  "title": "Response Search Identities Identities V1 Search  Environment   Searchterm  Get"
                 },
                 "example": [
                   "2ca73926-1c6a-44e9-8fc1-6c0c835d4a15",
@@ -459,14 +469,14 @@
         }
       }
     },
-    "/fetch/{cirrusUid}": {
+    "/identities/v1/fetch/{cirrusUid}": {
       "get": {
         "tags": [
           "Identities"
         ],
         "summary": "Fetch  Identity",
         "description": "Retrieve a single identity record by `cirrusUid`.\n",
-        "operationId": "fetch_identity_fetch__cirrusUid__get",
+        "operationId": "fetch_identity_identities_v1_fetch__cirrusUid__get",
         "security": [
           {
             "HTTPBasic": []
@@ -539,14 +549,14 @@
         }
       }
     },
-    "/create/{environment}": {
+    "/identities/v1/create/{environment}": {
       "post": {
         "tags": [
           "Identities"
         ],
         "summary": "Create  Identity",
         "description": "Create an identity record, including optional additions as permitted for your credential:\n\n- `obid` - Create an OrgBrandedID sign-in credential for the identity, inviting the user to set a password for it, e.g.:\n\n    ```\n    \"obid\": true\n    ```\n\n- `quiet` - Suppress any user-facing emails that might be triggered as a result of account creation - e.g., an OrgBrandedID account setup email\n\n    ```\n    \"quiet\": true\n    ```\n\n- `attributeCollections` - Create one or more authorized types of attribute collections for the identity, e.g.:\n\n    ```\n    \"attributeCollections\": [\n        {\n            \"attributeCollectionAuthority\": \"alumni\",\n            \"uid\": \"al-12345\",\n            \"attributes\": {\n                \"alumniId\": [\n                    \"al-12345\"\n                ],\n                \"givenName\": [\n                    \"Alice\"\n                ],\n                \"sn\": [\n                    \"Arcus\"\n                ]\n            }\n        }\n    ]\n    ```\n\n- `remoteCredentials` - Create one or more remote credentials for the identity, e.g.:\n\n    ```\n    \"remoteCredentials\": [\n        {\n            \"remoteCredentialAuthority\": \"https://shib.athena-institute.net/idp/shibboleth\",\n            \"uid\": \"hugohail123\"\n        }\n    ]\n    ```\n\n- `customerUidGen` - Auto-generate an identifier with a format customized to your organization, e.g.:\n\n    ```\n    \"customerUidGen\": \"athenaCustomId\"\n    ```",
-        "operationId": "create_identity_create__environment__post",
+        "operationId": "create_identity_identities_v1_create__environment__post",
         "security": [
           {
             "HTTPBasic": []
@@ -652,14 +662,14 @@
         }
       }
     },
-    "/modify/{cirrusUid}": {
+    "/identities/v1/modify/{cirrusUid}": {
       "patch": {
         "tags": [
           "Identities"
         ],
         "summary": "Modify  Identity",
         "description": "Modify core attributes of identity record.\n\nThe attributes that may be modified are:\n\n  - `givenName`\n  - `sn`\n  - `mail`\n\nAny combination of these attributes may be provided; only provided attribute values will be updated. Attributes\nwith a value of `null` will be ignored (treated the same as omitting them).\n\nIf the `mail` attribute value is present on another identity in the same environment, a `409 Conflict` error will\nbe returned. If you wish to override this behavior, and allow duplicate email values, pass `true` for the boolean\nparameter, `allowDuplicateEmail`.\n\nThe updated identity record is returned upon success.\n",
-        "operationId": "modify_identity_modify__cirrusUid__patch",
+        "operationId": "modify_identity_identities_v1_modify__cirrusUid__patch",
         "security": [
           {
             "HTTPBasic": []
@@ -756,14 +766,14 @@
         }
       }
     },
-    "/attributeCollections/create/{cirrusUid}": {
+    "/identities/v1/attributeCollections/create/{cirrusUid}": {
       "post": {
         "tags": [
           "Attribute Collections"
         ],
         "summary": "Create  Attribute  Collection",
         "description": "Create a new attribute collection under an authorized authority for an existing identity record.",
-        "operationId": "create_attribute_collection_attributeCollections_create__cirrusUid__post",
+        "operationId": "create_attribute_collection_identities_v1_attributeCollections_create__cirrusUid__post",
         "security": [
           {
             "HTTPBasic": []
@@ -856,14 +866,14 @@
         }
       }
     },
-    "/attributeCollections/modify/{cirrusUid}": {
+    "/identities/v1/attributeCollections/modify/{cirrusUid}": {
       "put": {
         "tags": [
           "Attribute Collections"
         ],
         "summary": "Modify  Attribute  Collection",
         "description": "Modify a specific attribute collection under an authorized authority for an identity record.",
-        "operationId": "modify_attribute_collection_attributeCollections_modify__cirrusUid__put",
+        "operationId": "modify_attribute_collection_identities_v1_attributeCollections_modify__cirrusUid__put",
         "security": [
           {
             "HTTPBasic": []
@@ -958,14 +968,14 @@
         }
       }
     },
-    "/attributeCollections/delete/{cirrusUid}": {
+    "/identities/v1/attributeCollections/delete/{cirrusUid}": {
       "delete": {
         "tags": [
           "Attribute Collections"
         ],
         "summary": "Delete  Attribute  Collection",
         "description": "Delete a specific attribute collection under an authorized authority from an identity record.",
-        "operationId": "delete_attribute_collection_attributeCollections_delete__cirrusUid__delete",
+        "operationId": "delete_attribute_collection_identities_v1_attributeCollections_delete__cirrusUid__delete",
         "security": [
           {
             "HTTPBasic": []
@@ -1053,14 +1063,14 @@
         }
       }
     },
-    "/remoteCredentials/create/{cirrusUid}": {
+    "/identities/v1/remoteCredentials/create/{cirrusUid}": {
       "post": {
         "tags": [
           "Remote Credentials"
         ],
         "summary": "Create  Remote  Credential",
         "description": "Create a new remote credential under an existing identity record.",
-        "operationId": "create_remote_credential_remoteCredentials_create__cirrusUid__post",
+        "operationId": "create_remote_credential_identities_v1_remoteCredentials_create__cirrusUid__post",
         "security": [
           {
             "HTTPBasic": []
@@ -1153,14 +1163,14 @@
         }
       }
     },
-    "/remoteCredentials/delete/{cirrusUid}": {
+    "/identities/v1/remoteCredentials/delete/{cirrusUid}": {
       "delete": {
         "tags": [
           "Remote Credentials"
         ],
         "summary": "Delete  Remote  Credential",
         "description": "Delete a specific remote credential under an identity record.",
-        "operationId": "delete_remote_credential_remoteCredentials_delete__cirrusUid__delete",
+        "operationId": "delete_remote_credential_identities_v1_remoteCredentials_delete__cirrusUid__delete",
         "security": [
           {
             "HTTPBasic": []
@@ -1248,14 +1258,14 @@
         }
       }
     },
-    "/obids/create/{cirrusUid}": {
+    "/identities/v1/obids/create/{cirrusUid}": {
       "post": {
         "tags": [
           "Obid"
         ],
         "summary": "Create  Obid",
         "description": "Create a new OrgBrandedID sign-in credential for an existing identity record, sending an onboarding email to the designated email address. The `quiet` flag can be used to suppress the OrgBrandedID account setup email.",
-        "operationId": "create_obid_obids_create__cirrusUid__post",
+        "operationId": "create_obid_identities_v1_obids_create__cirrusUid__post",
         "security": [
           {
             "HTTPBasic": []
@@ -1384,14 +1394,14 @@
         }
       }
     },
-    "/obids/{cirrusUid}/sendCredentialEmail/{cuid}": {
+    "/identities/v1/obids/{cirrusUid}/sendCredentialEmail/{cuid}": {
       "post": {
         "tags": [
           "Obid"
         ],
         "summary": "Send  Obid  Credential  Email",
         "description": "Send a credential email for the OBID account `cuid` associated with identity `cirrusUid`. If the OBID account is in\neither the `BOOTSTRAP` or `INACTIVE` state, the \"account activation\" email will be sent. Otherwise, the \"password\nreset\" email will be sent.",
-        "operationId": "send_obid_credential_email_obids__cirrusUid__sendCredentialEmail__cuid__post",
+        "operationId": "send_obid_credential_email_identities_v1_obids__cirrusUid__sendCredentialEmail__cuid__post",
         "security": [
           {
             "HTTPBasic": []
@@ -1674,13 +1684,13 @@
             "default": {}
           },
           "obid": {
-            "items": {
-              "type": "string"
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ObidPermissions"
             },
-            "type": "array",
+            "type": "object",
             "title": "Obid",
-            "description": "List of OBID permissions",
-            "default": []
+            "description": "Map of OBID permissions by environment",
+            "default": {}
           }
         },
         "type": "object",
@@ -2160,6 +2170,31 @@
         "title": "LinkGroup",
         "description": "linkgroup model"
       },
+      "ObidPermission": {
+        "type": "string",
+        "enum": [
+          "read",
+          "write",
+          "manage"
+        ],
+        "title": "ObidPermission",
+        "description": "OBID permissions enum"
+      },
+      "ObidPermissions": {
+        "properties": {
+          "permissions": {
+            "items": {
+              "$ref": "#/components/schemas/ObidPermission"
+            },
+            "type": "array",
+            "title": "Permissions",
+            "default": []
+          }
+        },
+        "type": "object",
+        "title": "ObidPermissions",
+        "description": "model for OBID permissions"
+      },
       "OrgBrandedIdAccountCreateInput": {
         "properties": {
           "givenName": {
@@ -2386,10 +2421,5 @@
         "scheme": "basic"
       }
     }
-  },
-  "servers": [
-    {
-      "url": "/identities/v1"
-    }
-  ]
+  }
 }
