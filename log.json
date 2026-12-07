@@ -6,14 +6,14 @@
     "version": "1.0.3"
   },
   "paths": {
-    "/orgLogs": {
+    "/logs/v1/orgLogs": {
       "get": {
         "tags": [
           "Endpoints"
         ],
         "summary": "Return Logs For A Specified Org Url",
         "description": "Returns an array of log events for the specified `orgUrl` value.\n\n### Query parameters\n\n- `orgUrl` (**required**): the organization URL for which to retrieve logs. This must match\n  your organization URL from the Cirrus Console _**exactly**_, including any trailing `/`.\n- `nextToken` (optional): token returned from a previous call to URL, logs returned\n  will start at the next record following the one referenced by this token. If not provided,\n  logs returned will start at 1 hour ago from the current time.\n- `limit` (optional): a value between 1 - 1000 indicating the number of log events to return.\n  Default is 1000.\n- filter parameters (all optional) -- these can be used to filter the results\n  - `service`: the service (e.g., *proxy* or *bridge*)\n  - `logType`: the log event type (e.g, *authentication* or *cas*)\n  - `logSubtype`: the log event sub-type (e.g., *request* or *success*)\n  - `tenant`: the tenant name\n\n### Rate Limiting\n\nTo avoid rate limiting, Cirrus Identity recommends a delay of at least five minutes between\nretrieval of sets of logs. For best results, consider enforcing this delay once the `/orgLogs`\nAPI response contains fewer log events than requested (via the `limit` parameter, up to the\nmaximum of 1000 log events).",
-        "operationId": "get_org_logs",
+        "operationId": "get_org_logs_logs_v1_orgLogs_get",
         "security": [
           {
             "HTTPBasic": []
@@ -164,14 +164,14 @@
         }
       }
     },
-    "/orgUrls": {
+    "/logs/v1/orgUrls": {
       "get": {
         "tags": [
           "Endpoints"
         ],
         "summary": "Return A List Of Permitted Org Urls",
         "description": "Returns an array of `orgUrl` values that the current authenticated user is\npermitted to use (in the `orgUrl` query parameter for the `/` endpoint)\nfor retrieving logs.",
-        "operationId": "get_orgs",
+        "operationId": "get_orgs_logs_v1_orgUrls_get",
         "responses": {
           "200": {
             "description": "Success",
@@ -390,7 +390,8 @@
   },
   "servers": [
     {
-      "url": "/logs/v1"
+      "url": "https://api.cirrusidentity.com",
+      "description": "Production"
     }
   ]
 }

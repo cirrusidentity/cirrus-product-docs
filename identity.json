@@ -2421,5 +2421,11 @@
         "scheme": "basic"
       }
     }
-  }
+  },
+  "servers": [
+    {
+      "url": "https://api.cirrusidentity.com",
+      "description": "Production"
+    }
+  ]
 }
