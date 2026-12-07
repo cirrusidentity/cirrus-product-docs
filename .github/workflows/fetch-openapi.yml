@@ -20,11 +20,11 @@ jobs:
 
       - name: Fetch Identity OpenAPI JSON
         run: |
-          curl -s -L "https://api.cirrusidentity.com/identities/v1/openapi.json" -o identity.json
+          curl -s -L "https://api.cirrusidentity.com/identities/v1/openapi.public.json" -o identity.json
 
       - name: Fetch Log OpenAPI JSON
         run: |
-          curl -s -L "https://api.cirrusidentity.com/logs/v1/openapi.json" -o log.json
+          curl -s -L "https://api.cirrusidentity.com/logs/v1/openapi.public.json" -o log.json
 
       - name: Transform OpenAPI JSON Files
         uses: actions/github-script@v7
