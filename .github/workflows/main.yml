@@ -19,7 +19,7 @@ jobs:
           output: docs
       - name: Inject Google Analytics Code
         run: node inject.cjs
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: docs
       - uses: actions/deploy-pages@v4
