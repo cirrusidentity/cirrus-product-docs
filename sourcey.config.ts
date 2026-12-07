@@ -18,6 +18,12 @@ export default defineConfig({
     dark: "./assets/logo-white.png",
   },
   navbar: {
+    links: [
+        { type: "menu", label: "Tools", links: [
+          { type: "link", href: "https://toolbox.cirrusidentity.com/architecture.html", label: "Cirrus Designer" },
+          { type: "link", href: "https://samlguy.com/", label: "Identity Debugger" },
+        ] },
+    ],
     primary: {
       type: "button",
       label: "Request Demo",
