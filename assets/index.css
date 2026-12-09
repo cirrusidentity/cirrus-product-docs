@@ -1,0 +1,23 @@
+.sourcey-page {
+    max-width: 75rem !important;
+}
+#page {
+    background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+h1 {
+    color: #08385F;
+}
+h2 {
+    color: #08385F;
+}
+
+.dark #page {
+  background-image: none;
+  h1 {
+      color: #FFF;
+  }
+  h2 {
+      color: #FFF;
+  }
+}

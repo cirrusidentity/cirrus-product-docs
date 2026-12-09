@@ -33,6 +33,18 @@ export default defineConfig({
   navigation: {
     tabs: [
       {
+        tab: "Overview", // Appears as the first tab in the top bar
+        // Omit `slug` (or set `slug: ""`) so `index.md` compiles directly to `dist/index.html`
+        source: markdown({
+          groups: [
+            {
+              group: "Overview",
+              pages: ["index.md"],
+            },
+          ]
+        }),
+      },
+      {
         tab: "Cirrus Bridge",
         slug: "bridge",
         source: markdown({
