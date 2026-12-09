@@ -34,6 +34,7 @@ export default defineConfig({
     tabs: [
       {
         tab: "Overview", // Appears as the first tab in the top bar
+        slug: "",
         // Omit `slug` (or set `slug: ""`) so `index.md` compiles directly to `dist/index.html`
         source: markdown({
           groups: [
