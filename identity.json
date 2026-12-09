@@ -1487,6 +1487,97 @@
           }
         }
       }
+    },
+    "/identities/v1/obids/{cirrusUid}/fetch/{cuid}": {
+      "get": {
+        "tags": [
+          "Obid"
+        ],
+        "summary": "Fetch  Obid",
+        "description": "Retrieve a single OrgBrandedID record using a `cirrusUid` and `cuid`.\n\nReturns the username, given name, surname, status, as well as timestamps for creation, last updated, and last use (if available).\n\nIf an OrgBrandedID status returns `BOOTSTRAP`, no password has yet been set.\n",
+        "operationId": "fetch_obid_identities_v1_obids__cirrusUid__fetch__cuid__get",
+        "security": [
+          {
+            "HTTPBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "cirrusUid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "`cirrusUid` of identity record",
+              "title": "Cirrusuid"
+            },
+            "description": "`cirrusUid` of identity record"
+          },
+          {
+            "name": "cuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "identifier of OBID account (begins with `cuid-`)",
+              "title": "Cuid"
+            },
+            "description": "identifier of OBID account (begins with `cuid-`)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgBrandedIdAccountOutputBase"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "not authorized"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "record not found"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "database error: ..."
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2255,6 +2346,102 @@
         "type": "object",
         "title": "OrgBrandedIdAccountCreateInput",
         "description": "model for creating a new OBID account"
+      },
+      "OrgBrandedIdAccountOutputBase": {
+        "properties": {
+          "cuid": {
+            "type": "string",
+            "title": "Cuid",
+            "description": "Cirrus UID for OBID account"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          },
+          "modifiedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Modifiedat"
+          },
+          "statusTimestamp": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Statustimestamp"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OrgBrandedIdStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "givenName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Givenname"
+          },
+          "surname": {
+            "type": "string",
+            "title": "Surname"
+          },
+          "credentialLastUsed": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credentiallastused",
+            "description": "last time used, if attribute collection represents a credential"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cuid",
+          "email",
+          "createdAt",
+          "modifiedAt",
+          "surname"
+        ],
+        "title": "OrgBrandedIdAccountOutputBase",
+        "description": "OBID account base output model"
+      },
+      "OrgBrandedIdStatus": {
+        "type": "string",
+        "enum": [
+          "ACTIVE",
+          "INACTIVE",
+          "BOOTSTRAP",
+          "LOCKED",
+          "SUSPENDED",
+          "ADMINSUSPEND"
+        ],
+        "title": "OrgBrandedIdStatus",
+        "description": "enum for possible status values for an OBID account"
       },
       "Page_IdentityModelBase_": {
         "properties": {
