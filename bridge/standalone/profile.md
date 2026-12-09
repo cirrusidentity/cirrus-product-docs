@@ -3,7 +3,7 @@ title: Create Authentication Profile
 description: Integrate any SAML authentication provider.
 ---
 
-Standalone Bridge supports a single authentication profile, which is equivalent to an application integration in your SAML authentication provider.
+Standalone Bridge supports a single authentication profile, which is equivalent to an application integration in your upstream SAML authentication provider.
 
 :::info Definition
 An authentication profile includes a NameID format and value, set of attributes, and signing & encryption settings.
