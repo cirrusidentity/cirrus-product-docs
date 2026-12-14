@@ -28,7 +28,7 @@ Cirrus Gateway is a solution for integrating many public authentication provider
 
 Gateway currently supports the following public providers:
 
-- Amazon
+- [Amazon](../gateway/amazon.md)
 - Apple
 - Google
 - LinkedIn
@@ -44,7 +44,7 @@ You'll need to be an Org Admin within the Cirrus Console and have access to a re
 For each provider, the following general steps will be required:
 
 :::steps
-1. Navigate to the provider developer console from the link provided in the Cirrus Console Shared API Key configuration.
+1. Navigate to the provider developer console.
    Define an application that corresponds to the Cirrus Gateway.
 2. If needed, set permissions to access data. 
    For example, LinkedIn has separate permissions to release the email address.

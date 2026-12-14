@@ -98,6 +98,10 @@ export default defineConfig({
               group: "Application Integrations",
               pages: ["proxy/integrations/cas/*", "proxy/integrations/oidc/*", "proxy/integrations/saml/*", "proxy/integrations/federation/*"],
             },
+            {
+              group: "Cirrus Gateway Provider Setup",
+              pages: ["proxy/gateway/*"],
+            },
           ],
         }),
       },
