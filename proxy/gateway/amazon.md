@@ -28,12 +28,7 @@ https://$ORGNAME-sk-$PROVIDERNICKNAME.cirrusidentity.com/idp/module.php/authoaut
 
 ## Cirrus Console Configuration
 
-1. Leave the [Login with Amazon Console](https://developer.amazon.com/loginwithamazon/console/site/lwa/overview.html) open from the previous step. You should be on the **Security Profile Management** dialog. 
-2. Select and copy the **Client ID** value.
-3. Go back to the Cirrus Console.
-4. Update the Cirrus Console Account Name field with the Amazon account used to create the Security Profile. 
-5. Paste the **Client ID** from the Amazon Console into the Cirrus Console **API Key** field.
-6. Go back to the Amazon Console and press the **Show Secret** button on the Security Profile Management dialog.
-7. Select and copy the **Client Secret** value from the Amazon Console.
-8. Go back to the Cirrus Console and paste the **Client Secret** from the Amazon Console into the Cirrus Console **API Secret** field.
-9. Press the **Save** button in the Cirrus Console.
+1. Update the **Account Name** field with the Amazon account used to create the Security Profile. 
+2. Enter the **Client ID** from the Amazon Console into the **API Key** field.
+3. Enter the **Client Secret** value from the Amazon Console.
+4. Click **Save**.

@@ -48,9 +48,9 @@ If your campus uses Google Workspace for Education, you may not be able to acces
 
 ## Cirrus Console Configuration
 
-1. Enter the Google developer email address and project name into the **Registrant Account Name** text field in the Cirrus Console. (Recommended)
-2. Copy the **Client ID** into the **API Key** field in the Cirrus Console.
-3. Copy the **Client Secret** into the **API Secret** field in the Cirrus Console.
+1. Enter the Google developer email address & project name into the **Registrant Account Name** field. (Recommended)
+2. Enter the **Client ID** into the **API Key** field.
+3. Enter the **Client Secret** into the **API Secret** field.
 4. Click **Done** or **OK** in the Google Cloud Console.
 5. Select one of the available options under **ePPN Configuration**.
 6. Click **Save**.

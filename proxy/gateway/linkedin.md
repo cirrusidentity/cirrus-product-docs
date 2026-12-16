@@ -30,7 +30,7 @@ If they are not displaying, navigate to the **Products** tab and verify **Added 
 
 ## Cirrus Console Configuration
 
-1. Enter the Linkedin developer account name you used into the **Registrant Account Name** field in the Cirrus Console.
-2. From the LinkedIn Developer "Auth" tab, copy the **Client ID** value and enter it into the **API Key** field in the Cirrus Console.
-3. Copy the **Client Secret** (to display the secret, click the eye icon) and paste it into the **API Secret** field in the Cirrus Console.
+1. Enter the Linkedin developer account name you used into the **Registrant Account Name** field.
+2. From the LinkedIn Developer "Auth" tab, copy the **Client ID** value and enter it into the **API Key** field.
+3. Copy the **Client Secret** and enter it into the **API Secret** field.
 4. Click **Save**.

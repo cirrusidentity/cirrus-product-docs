@@ -30,8 +30,8 @@ The information from this section is displayed when a user is redirected to ORCI
 
 ## Cirrus Console Configuration
 
-1. Enter the **ORCID Account** you used above into the **Registrant Account Name** field in the Cirrus Console.
-2. Copy the **Client ID** into the **API Key** field in the Cirrus Console.
-3. Copy the **Client Secret** into the **API Secret** field in the Cirrus Console.
+1. Enter the **ORCID Account** you used above into the **Registrant Account Name** field.
+2. Enter the **Client ID** into the **API Key** field.
+3. Enter the **Client Secret** into the **API Secret** field.
 4. Select one of the available options under **ePPN Configuration**
 5. Click **Save**.

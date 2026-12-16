@@ -34,7 +34,7 @@ To use Microsoft Entra ID, you will need to create an App Registration. You can 
 
 ## Cirrus Console Configuration
 
-1. Copy the **Application ID** into the **API Key** field in the Cirrus Console.
-2. After generating, copy the **Client Secret** into the **API Secret** field in the Cirrus Console.
+1. Enter the **Application ID** into the **API Key** field.
+2. After generating, enter the **Client Secret** into the **API Secret** field.
 4. Select one of the available options under **ePPN Configuration**.
 5. Click **Save**.
