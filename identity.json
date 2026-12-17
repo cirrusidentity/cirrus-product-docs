@@ -1585,9 +1585,11 @@
       "AttributeCollectionAuthorityType": {
         "type": "string",
         "enum": [
-          "sor",
+          "gateway",
+          "history",
           "obid",
-          "gateway"
+          "remote",
+          "sor"
         ],
         "title": "AttributeCollectionAuthorityType",
         "description": "enum for deployment patterns"
